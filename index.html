@@ -6,16 +6,11 @@
   
   <!-- Primary Meta Tags -->
   <!-- TODO: Replace with your paper title and author names -->
-  <meta name="title" content="A Reconfigurable Multi-Objective Motion Fusion Framework for Shared Control - Hangjie Mo Member IEEE, Jianling Wang, Yudong Shi, Xilin Xiao, Xiaojian Li* Member IEEE, Shanlin Yang">
-  <!-- TODO: Write a compelling 150-160 character description of your research -->      
-  <meta name="description" content="Abstract
-Purpose Shared control combines operator commands with autonomous objectives that change during execution. We investigate how to add, remove, and reprioritize heterogeneous objectives while limiting motion disturbances.
-Methods We extend Multi-objective Motion Fusion (MoMF) and analyze command changes during runtime reconfiguration. Each module provides a local command and a predictive potential based on task errors normalized by their tolerances. MoMF estimates the gradient of each potential with respect to the robot state. A forward pass fuses these gradients by priority through recursive saturation. A backward pass derives scaling ratios from the saturation factors. These ratios scale the local commands and the gradient correction.
-Results Given fixed uniform bounds on local commands and gradients, we bound abrupt command changes independently of the number of affected objectives. We establish a threshold for gradient alignment at each priority level. In simulations and physical experiments, MoMF produced smaller switching disturbances than hierarchical model predictive control. With eight obstacles, mean computation time per cycle on the robot was 0.055 ms for MoMF and 13.17 ms for multi-objective model predictive control. Under an elastic load, normalization enabled the robot to complete a circular path at the cost of larger force tracking errors. Four simulated cutting trials on the robot compared different priority assignments. During a single cut on a liver phantom, MoMF incorporated operator input and obstacle avoidance, then prioritized trajectory tracking over operator input.
-Conclusions Using a single coordination law, MoMF adjusts the balance between operator control and autonomous assistance as objectives and priorities change.
-">
+  <meta name="title" content="PAPER_TITLE - AUTHOR_NAMES">
+  <!-- TODO: Write a compelling 150-160 character description of your research -->
+  <meta name="description" content="BRIEF_DESCRIPTION_OF_YOUR_RESEARCH_CONTRIBUTION_AND_FINDINGS">
   <!-- TODO: Add 5-10 relevant keywords for your research area -->
-  <meta name="keywords" content="Motion fusion, multi-objective, priority partition, shared control, surgical robot">
+  <meta name="keywords" content="KEYWORD1, KEYWORD2, KEYWORD3, machine learning, computer vision, AI">
   <!-- TODO: List all authors -->
   <meta name="author" content="FIRST_AUTHOR_NAME, SECOND_AUTHOR_NAME">
   <meta name="robots" content="index, follow">
