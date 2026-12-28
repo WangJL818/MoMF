@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MoMF · Interactive simulation</title>
+<title>Runtime reconfiguration interactive simulation</title>
 <style>
 *{box-sizing:border-box}html{color-scheme:light;--ink:#172945;--muted:#536780;--line:#dce4ee;--blue:#255cce;--soft:#f3f6fb;--accent:#106c58}body{margin:0;font:14px/1.45 "Segoe UI",Arial,"Microsoft YaHei",sans-serif;color:var(--ink);background:#f4f7fb}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:0;background:none;display:inline-flex;gap:7px;align-items:center;justify-content:center;border-radius:7px;padding:7px 10px;font-weight:600}button:hover{background:#edf3fc}button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #81afff;outline-offset:2px}svg{display:block;flex-shrink:0}main{max-width:1160px;padding:22px 24px 14px;margin:auto}header,.row,.tools,.controls,.seg,.brand,.head,.keyrow,.key,.legend,footer{display:flex;align-items:center}header,.head,.keyrow,footer{justify-content:space-between}header{margin-bottom:20px}.brand{gap:10px;font-size:22px;letter-spacing:-1px;font-weight:750}.brand small{font-size:14px;letter-spacing:0;border-left:1px solid #c7d1df;padding-left:14px;margin-left:6px;color:var(--muted);font-weight:500}.tools{gap:6px}.tools button{color:var(--muted);font-size:13px}.tools button:last-child{border:1px solid var(--line);background:#fff}
 .card{background:white;border:1px solid #dae2ec;box-shadow:0 4px 18px #213e6810;border-radius:16px;overflow:hidden}.config{padding:20px 24px 18px}.head{gap:10px;flex-wrap:wrap}h1{font-size:25px;line-height:1.2;letter-spacing:-.75px;margin:0;font-weight:700}.seg{background:#edf2f8;padding:4px;gap:2px;border-radius:10px}.seg button{height:32px;font-size:13px;color:var(--muted);padding:5px 14px}.seg .selected{background:#fff;color:var(--blue);box-shadow:0 1px 4px #29406022}.row{gap:10px;flex-wrap:wrap}.caption{font-size:13px;color:var(--muted);margin:10px 0 12px}.source{color:#687991;font-size:12px}.ranks{display:flex;align-items:center;gap:0;position:relative}.ghost{position:fixed!important;z-index:30;pointer-events:none;opacity:.95;box-shadow:0 10px 24px #30456930;transform:rotate(-2deg)}.rel{width:32px;flex-shrink:0;font-weight:500;font-size:21px;color:#607590;line-height:1;padding:6px 0}.rel.equal{color:var(--blue);background:#edf4ff}.rel.sep{font-size:16px;color:#98a8ba;pointer-events:none}.board{display:grid;grid-template-columns:minmax(0,1fr) 264px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.left{padding:17px 18px 12px 22px;min-width:0}.plotTop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.viewtitle{display:flex;gap:8px;font-size:14px;font-weight:650;align-items:center}.light{width:8px;height:8px;border-radius:99px;background:#91a1b5}.live .light{background:#0b9c7a;box-shadow:0 0 0 4px #e4f8f1}.legend{font-size:12px;color:#425571;gap:15px;flex-wrap:wrap}.legend span{display:flex;align-items:center;gap:6px}.line{width:20px;height:0;border-top:3px solid #008865}.line.ref{border-top:2px dashed #55657b}.line.master{border-color:#3469eb}.plot{width:100%;display:block;height:clamp(260px,28vw,334px);margin:6px 0;touch-action:pan-y}.status{display:flex;gap:9px;align-items:center;border-radius:8px;background:#f1f6fc;color:#304966;font-size:13px;padding:10px 12px;min-height:40px}.status b{font-size:12px;color:#255cce;white-space:nowrap}.status span{border-left:1px solid #c8d7eb;padding-left:10px}
@@ -80,13 +80,23 @@ footer{padding:12px 3px 3px;gap:8px;font-size:12px;color:#667891;flex-wrap:wrap}
  .module small,.module.off .name small{font-size:9px}
  .module[data-id="MS"] small{max-width:46px;margin-inline:auto}
 }
+
+main{padding:8px}
+.mode-row{display:flex;align-items:center;gap:12px;flex-shrink:0}
+#help{font-size:13px;color:#435b7a;padding:8px;white-space:nowrap}
+.config>.head{column-gap:10px;row-gap:10px}
+.config h1{font-size:clamp(20px,2.45vw,25px);letter-spacing:-.65px}
+@media(max-width:925px){.mode-row{gap:6px}.mode-row .seg button{padding:5px 10px}}
+@media(max-width:850px){.mode-row{width:100%;justify-content:flex-end}.config h1{font-size:22px}}
+@media(max-width:600px){.mode-row{justify-content:space-between;gap:4px}.config h1{font-size:20px}.mode-row .seg{width:auto;flex:0 1 auto}.mode-row .seg button{font-size:12px;padding:4px 8px;white-space:nowrap}#help{font-size:12px;padding:6px 0;gap:4px}}
+@media(max-width:370px){#help i{display:none}.mode-row .seg button{padding-inline:5px;font-size:11px}.config h1{font-size:18px}}
+dialog details{color:#465a73;margin-bottom:14px}dialog summary{cursor:pointer;color:#245aca}
 </style>
 </head>
 <body>
 <main>
-<header><div class="brand"><svg width="36" height="30" viewBox="0 0 40 32" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#285fcf" d="M3 25L12 7Q14 3 16 8L24 25"/><path stroke="#00957a" d="M14 25L23 7Q25 3 27 8L36 25"/></svg>MoMF<small data-t="brand"></small></div><div class="tools"><button id="help"><i data-icon="help"></i><span data-t="help"></span></button><button id="lang"></button></div></header>
 <section class="card">
-<div class="config"><div class="head"><h1 data-t="title"></h1><div class="seg"><button id="guide" data-t="guide"></button><button id="manual" data-t="free"></button></div></div>
+<div class="config"><div class="head"><h1 data-t="title"></h1><div class="mode-row"><button id="help"><i data-icon="help"></i><span data-t="help"></span></button><div class="seg"><button id="guide" data-t="guide"></button><button id="manual" data-t="free"></button></div></div></div>
 <div class="caption" data-t="intro"></div><div class="ranks" id="ranks"></div></div>
 <div class="board">
 <div class="left"><div class="plotTop"><div class="viewtitle" id="motion"><i class="light"></i><span data-t="view"></span></div>
@@ -105,7 +115,6 @@ footer{padding:12px 3px 3px;gap:8px;font-size:12px;color:#667891;flex-wrap:wrap}
 <div class="bottom"><div class="controls"><button id="play" class="primary"></button><button id="reset" class="reset"><i data-icon="reset"></i><span data-t="reset"></span></button><div class="clock"><span id="clock">0.00</span><span class="total"> / 14.17 s</span></div><select id="trials" aria-label="Comparison presets"><option value="" data-t="choose"></option><option>MS &gt; TT &gt; DL</option><option>TT &gt; MS &gt; DL</option><option>OA &gt; MS &gt; TT &gt; DL</option></select><select id="speed" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
 <div class="progress"><div class="track"><i id="elapsed"></i></div><div id="ticks"></div><input id="seek" type="range" min="0" max="14.172" step="0.001" value="0" aria-label="Simulation time"></div></div>
 </section>
-<footer><div data-t="note"></div><button id="model" data-t="model"></button></footer>
 <dialog id="dialog"><div id="detail"></div><button id="close" class="primary" data-t="close"></button></dialog>
 </main>
 <script>
@@ -207,14 +216,14 @@ const icons={up:'M5 12l7-7 7 7M12 5v15',down:'M5 12l7 7 7-7M12 19V4',reset:'M4 5
 function icon(k){return '<svg class="'+k+'" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="'+(k==='play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="'+(['pause','grip'].includes(k)?3.6:2)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>'}
 document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon));
 const en={
- choose:'Compare priorities',brand:'Interactive simulation',title:'Runtime reconfiguration',help:'How to use',guide:'Guided demo',free:'Free control',
+ choose:'Compare priorities',brand:'Interactive simulation',title:'Runtime reconfiguration interactive simulation',help:'How to use',guide:'Guided demo',free:'Free control',
  intro:'Drag to a card’s center to share its priority, or to its edge to reorder. Click > to join, = to split, and + or − to add or remove.',
  view:'Cutting path',ref:'Reference',weights:'Objective weights',hand:'Master input',auto:'Auto',manual:'Manual',up:'Up',down:'Down',reset:'Reset',play:'Play',pause:'Pause',replay:'Replay',metrics:'Performance metrics',ttLabel:'Tracking error',msLabel:'Master–slave error',oaLabel:'Obstacle intrusion',dlLabel:'Height vs. limit',note:'Illustrative 2D model · Simulated values, not measured robot data',model:'Model & metric definitions',close:'Got it',
  names:['Trajectory Tracking','Master–Slave','Obstacle Avoidance','Depth Limitation'],short:['Tracking','Master','Avoidance','Depth'],phase:'Stage',tips:['Tracking and depth limitation are active.','Operator input takes priority over tracking.','Avoidance now has the highest priority.','Tracking moves above operator input.'],steps:['Start','Add MS','Add OA','Swap TT / MS','End'],
  hint:'Hold W or S to take control. Release to hold the master height.',off:'MS is off. The blue point moves independently. Add MS to couple it to the tool.',freehint:'Hold W or S to move. Click Manual to restore automatic input.',handTitle:'Switch between automatic and manual master input',depth:'Depth limit (−5 mm)',y:'Travel Y (mm)',z:'Z (mm)',active:'Priority',empty:'No active objectives. Add a module with +.',add:'Add',remove:'Remove',tie:'Toggle equal priority',join:'Same level',offLabel:'Inactive',time:'Time',stop:'Hold W or S to move. Press Play to resume.',vessels:'Vessel',desc:'Simulated instrument tip, master and reference trajectories with two vessel cross-sections and a depth limit.',
- instructions:['<strong>1. Guide the master.</strong> Hold W or S, or hold the on-screen buttons. The blue point moves at 5 mm/s. Releasing the key holds its height. The green point is the tool tip.','<strong>2. Edit the priorities.</strong> P1 has the highest priority. Drop a module on the center of an active card to share its level, or on its left or right edge to form a separate level. Use + or − to switch modules on or off, and > or = to group or separate levels. Keyboard: focus a card and use the arrow keys.','<strong>3. Try a conflict.</strong> In Free control, hold S as you approach a vessel. Add OA and drag it to the left. Watch the two errors and the intrusion depth.','Use <strong>Compare priorities</strong> to start a new run with a fixed order and the same automatic master path. Guided demo follows the four stages of Fig. 19(a). A manual edit takes over at the current time. Scrub to review past motion. Editing there replaces future motion. Space plays or pauses, R resets.'],
+ instructions:['<strong>1. Guide the master.</strong> Hold W or S, or hold the on-screen buttons. Taking control keeps the current modules and priorities. If MS is off, use + to enable it. The blue point moves at 5 mm/s. Releasing the key holds its height. The green point is the tool tip.','<strong>2. Edit the priorities.</strong> P1 has the highest priority. Drop a module on the center of an active card to share its level, or on its left or right edge to form a separate level. Use + or − to switch modules on or off, and > or = to group or separate levels. Keyboard: focus a card and use the arrow keys.','<strong>3. Try a conflict.</strong> In Free control, hold S as you approach a vessel. Add OA and drag it to the left. Watch the two errors and the intrusion depth.','Use <strong>Compare priorities</strong> to start a new run with a fixed order and the same automatic master path. Guided demo follows the four stages of Fig. 19(a). A manual edit takes over at the current time. Scrub to review past motion. Editing there replaces future motion. Space plays or pauses, R resets.'],
  definitions:['<strong>Tracking error</strong> measures the distance from the tip to the reference at the current travel coordinate. <strong>Master–slave error</strong> measures the distance from the tip to the mapped master point, even when MS is off. All three share the same Y, so these are absolute height differences.','<strong>Obstacle intrusion</strong> measures penetration into the nearest 5 mm boundary. The vessel radius is 2.5 mm. <strong>Height vs. limit</strong> is the tip height relative to the displayed plane at Z = −5 mm. Positive means above, zero means on the plane, and negative means below (red). The controller still uses Z = −4 mm.','<strong>Objective weights</strong> are the relative magnitudes of the scaled gradients. A zero total gives all zeros. They are distinct from the ratios used to blend commands.','The tool advances 80 mm in 14.172 s. A short vertical prediction, finite differences, priority-based gradient fusion and backward attribution drive the simulated motion. Priority is soft. The model does not reproduce FR3 dynamics or establish safety.']};
-const zh={choose:'对比优先级',brand:'交互仿真',title:'运行时重构',help:'操作说明',guide:'自动演示',free:'自由控制',intro:'拖到另一模块中心可设为同级，拖到两侧可排序。点击 > 合并，点击 = 拆分，用 + 或 − 增删模块。',view:'切割轨迹',ref:'参考轨迹',weights:'目标权重',hand:'主手输入',auto:'自动',manual:'手动',up:'上移',down:'下移',reset:'重置',play:'播放',pause:'暂停',replay:'重播',metrics:'实时性能指标',ttLabel:'轨迹跟踪误差',msLabel:'主从误差',oaLabel:'障碍物侵入深度',dlLabel:'相对平面高度',note:'二维简化模型 · 显示值为仿真数据，非真机实测',model:'模型与指标说明',close:'知道了',names:['轨迹跟踪','主从跟踪','障碍物避让','深度限制'],short:['跟踪','主从','避障','深度'],phase:'阶段',tips:['轨迹跟踪和深度限制已启用。','加入主从跟踪，优先响应操作者。','加入避障模块并赋予最高优先级。','交换 TT 和 MS 的优先级，优先跟踪参考轨迹。'],steps:['开始','加入 MS','加入 OA','交换 TT / MS','结束'],hint:'按住 W 或 S 接管主手，松开保持当前高度。',off:'MS 未启用。蓝点可独立移动，添加 MS 后主手输入才会影响器械。',freehint:'按住 W 或 S 移动主手，点击“手动”恢复自动输入。',handTitle:'切换手动或自动主手输入',depth:'深度限制 (−5 mm)',y:'行程 Y (mm)',z:'Z (mm)',active:'优先级',empty:'当前没有激活的目标。点击 + 添加模块。',add:'添加',remove:'移除',tie:'切换同级或分级',join:'设为同级',offLabel:'未启用',time:'时间',stop:'按住 W 或 S 移动主手，点击播放继续。',vessels:'血管',desc:'器械尖端、主手、参考轨迹和两个血管截面与深度限制的仿真。',instructions:['<strong>1. 控制主手。</strong>按住 W 或 S，或长按画面中的上下按钮。蓝点以 5 mm/s 移动，松开后保持当前高度。绿色点是器械尖端。','<strong>2. 调整优先级。</strong>P1 是最高优先级。将模块拖到已启用模块的中心，两者会共享同一个优先级。拖到左右边缘可独立成级。点击 + 或 − 增删模块，点击 > 或 = 切换同级或分级。也可以用 Tab 选定卡片，按左右方向键调整。','<strong>3. 制造目标冲突。</strong>在自由模式下靠近血管时按住 S，再把 OA 拖到最左边，观察两项误差和侵入深度。','通过<strong>对比优先级</strong>用同一条自动主手轨迹从头运行不同的优先级配置。自动演示按图 19(a) 的四个阶段运行。手动干预从当前时刻接管，拖动时间轴可回看，在过去时刻更改设置会覆盖后续运动。空格播放或暂停，R 重置。'],definitions:['<strong>轨迹跟踪误差</strong>为尖端到当前参考点的距离。<strong>主从误差</strong>为尖端到映射后主手点的距离，MS 未启用时也显示。三者沿 Y 同步前进，因此两项均为高度差的绝对值。','<strong>障碍物侵入深度</strong>为尖端进入最近的 5 mm 保护边界的深度，血管半径为 2.5 mm。<strong>相对平面高度</strong>等于器械尖端的 Z 坐标减去显示平面高度（−5 mm）。正值表示在平面上方，零表示在平面上，负值表示在下方并标红。控制器仍使用 −4 mm 的阈值。','<strong>目标权重</strong>是各缩放梯度的模在所有缩放梯度模之和中的占比，总和为零时均显示零。该指标与合成控制指令的缩放比例不同。','仿真在 14.172 s 内沿 Y 前进 80 mm，以简化的竖向预测、有限差分、分层梯度融合和反向归因计算运动。优先级为软约束，未复现 FR3 完整动力学，也不提供安全保证。']};
+const zh={choose:'对比优先级',brand:'交互仿真',title:'运行时重构交互仿真',help:'操作说明',guide:'自动演示',free:'自由控制',intro:'拖到另一模块中心可设为同级，拖到两侧可排序。点击 > 合并，点击 = 拆分，用 + 或 − 增删模块。',view:'切割轨迹',ref:'参考轨迹',weights:'目标权重',hand:'主手输入',auto:'自动',manual:'手动',up:'上移',down:'下移',reset:'重置',play:'播放',pause:'暂停',replay:'重播',metrics:'实时性能指标',ttLabel:'轨迹跟踪误差',msLabel:'主从误差',oaLabel:'障碍物侵入深度',dlLabel:'相对平面高度',note:'二维简化模型 · 显示值为仿真数据，非真机实测',model:'模型与指标说明',close:'知道了',names:['轨迹跟踪','主从跟踪','障碍物避让','深度限制'],short:['跟踪','主从','避障','深度'],phase:'阶段',tips:['轨迹跟踪和深度限制已启用。','加入主从跟踪，优先响应操作者。','加入避障模块并赋予最高优先级。','交换 TT 和 MS 的优先级，优先跟踪参考轨迹。'],steps:['开始','加入 MS','加入 OA','交换 TT / MS','结束'],hint:'按住 W 或 S 接管主手，松开保持当前高度。',off:'MS 未启用。蓝点可独立移动，添加 MS 后主手输入才会影响器械。',freehint:'按住 W 或 S 移动主手，点击“手动”恢复自动输入。',handTitle:'切换手动或自动主手输入',depth:'深度限制 (−5 mm)',y:'行程 Y (mm)',z:'Z (mm)',active:'优先级',empty:'当前没有激活的目标。点击 + 添加模块。',add:'添加',remove:'移除',tie:'切换同级或分级',join:'设为同级',offLabel:'未启用',time:'时间',stop:'按住 W 或 S 移动主手，点击播放继续。',vessels:'血管',desc:'器械尖端、主手、参考轨迹和两个血管截面与深度限制的仿真。',instructions:['<strong>1. 控制主手。</strong>按住 W 或 S，或长按画面中的上下按钮。接管后保留当前模块和优先级。若 MS 未启用，可点击 + 手动添加。蓝点以 5 mm/s 移动，松开后保持当前高度。绿色点是器械尖端。','<strong>2. 调整优先级。</strong>P1 是最高优先级。将模块拖到已启用模块的中心，两者会共享同一个优先级。拖到左右边缘可独立成级。点击 + 或 − 增删模块，点击 > 或 = 切换同级或分级。也可以用 Tab 选定卡片，按左右方向键调整。','<strong>3. 制造目标冲突。</strong>在自由模式下靠近血管时按住 S，再把 OA 拖到最左边，观察两项误差和侵入深度。','通过<strong>对比优先级</strong>用同一条自动主手轨迹从头运行不同的优先级配置。自动演示按图 19(a) 的四个阶段运行。手动干预从当前时刻接管，拖动时间轴可回看，在过去时刻更改设置会覆盖后续运动。空格播放或暂停，R 重置。'],definitions:['<strong>轨迹跟踪误差</strong>为尖端到当前参考点的距离。<strong>主从误差</strong>为尖端到映射后主手点的距离，MS 未启用时也显示。三者沿 Y 同步前进，因此两项均为高度差的绝对值。','<strong>障碍物侵入深度</strong>为尖端进入最近的 5 mm 保护边界的深度，血管半径为 2.5 mm。<strong>相对平面高度</strong>等于器械尖端的 Z 坐标减去显示平面高度（−5 mm）。正值表示在平面上方，零表示在平面上，负值表示在下方并标红。控制器仍使用 −4 mm 的阈值。','<strong>目标权重</strong>是各缩放梯度的模在所有缩放梯度模之和中的占比，总和为零时均显示零。该指标与合成控制指令的缩放比例不同。','仿真在 14.172 s 内沿 Y 前进 80 mm，以简化的竖向预测、有限差分、分层梯度融合和反向归因计算运动。优先级为软约束，未复现 FR3 完整动力学，也不提供安全保证。']};
 let lang=new URLSearchParams(location.search).get('lang')==='zh'?zh:en;
 
 const cv=$('plot'),ctx=cv.getContext('2d');
@@ -286,7 +295,7 @@ const current=()=>hist[pos],running=()=>playing&&visible&&!drag&&!document.hidde
 function setLanguage(){
  document.documentElement.lang=lang===en?'en':'zh-CN';
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=lang[e.dataset.t]);
- $('lang').textContent=lang===en?'中文':'EN';
+
  $('plot').setAttribute('aria-label',lang.desc);
  $('auto').title=lang.handTitle;$('reset').title=lang.reset;$('reset').setAttribute('aria-label',lang.reset);
  $('weights').innerHTML=keys.map((k,i)=>'<div class="bar" style="--c:'+colors[i]+'"><div class="barlabel"><strong>'+k+'</strong><span class="short">'+lang.short[i]+'</span><span class="val" id="v'+i+'"></span></div><div class="barline"><div class="fill" id="b'+i+'"></div></div></div>').join('');
@@ -456,14 +465,21 @@ function toggle(){
 }
 function changeMaster(auto){
  const s=branch();
- if(s.guide&&!s.order.includes('MS')&&!auto)s.order=orders[1];
+ // Taking over affects the input only. Keep all priority levels, even if MS is off.
  s.guide=false;s.auto=auto;s.mv=0;if(auto)s.m=automatic(s.y);refresh(true);
+}
+function takeControl(){
+ if(pos===end){
+   const order=current().order;
+   restart(true,false);
+   current().order=order;
+ }
+ changeMaster(false);
 }
 function press(id,on){
  if(on&&pressed.has(id))return;
  if(on){
-  if(pos===end)resetToStart();
-  if(current().auto)changeMaster(false);else branch();
+  if(pos===end||current().guide||current().auto)takeControl();else branch();
   pressed.add(id);playing=true;last=0;
  }else pressed.delete(id);
  $(id).classList.toggle('held',on);
@@ -478,7 +494,13 @@ $('trials').onchange=e=>{
 };
 $('play').onclick=toggle;
 $('guide').onclick=()=>restart(false,true);
-$('manual').onclick=()=>{if(pos===end)restart(true,true);else if(current().guide)changeMaster(false);else if(current().auto)changeMaster(false);else {playing=true;refresh()}};
+$('manual').onclick=()=>{
+ const finished=pos===end;
+ if(finished||current().guide||current().auto)takeControl();
+ else playing=true;
+ if(finished)playing=true;
+ refresh();
+};
 function resetToStart(){
  const s=current();restart(!s.guide,false);
  if(!s.guide){current().order=s.order;current().auto=s.auto;refresh(true)}
@@ -486,7 +508,7 @@ function resetToStart(){
 $('reset').onclick=resetToStart;
 $('auto').onclick=()=>{if(pos===end){const order=current().order;restart(!current().guide,false);current().order=order}changeMaster(!current().auto)};
 $('seek').oninput=e=>{playing=false;seek(+e.target.value)};
-$('lang').onclick=()=>{lang=lang===en?zh:en;setLanguage()};
+
 for(const id of ['up','down']){
  const el=$(id);el.onpointerdown=e=>{e.preventDefault();el.setPointerCapture(e.pointerId);press(id,true)};
  el.onpointerup=el.onpointercancel=el.onlostpointercapture=()=>press(id,false);
@@ -504,9 +526,10 @@ window.addEventListener('blur',()=>{drop(null,true);release();last=0});
 document.addEventListener('visibilitychange',()=>{release();last=0});
 function info(name,title){
  release();$('detail').innerHTML='<h2>'+lang[title]+'</h2>'+lang[name].map(t=>'<p>'+t+'</p>').join('');
+ $('detail').innerHTML+='<details><summary>'+lang.model+'</summary><p>'+lang.note+'</p>'+lang.definitions.map(t=>'<p>'+t+'</p>').join('')+'</details>';
  $('dialog').showModal()
 }
-$('help').onclick=()=>info('instructions','help');$('model').onclick=()=>info('definitions','model');$('close').onclick=()=>$('dialog').close();
+$('help').onclick=()=>info('instructions','help');$('close').onclick=()=>$('dialog').close();
 function animate(now){
  if(running()){
   carry+=last?Math.min(.2,(now-last)/1000)*Number($('speed').value):0;
