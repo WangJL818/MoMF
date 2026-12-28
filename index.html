@@ -281,19 +281,12 @@
   <div class="container is-max-desktop">
     <div class="hero-body">
       <h2 class="title is-3 has-text-centered">Runtime Reconfiguration During Cutting</h2>
-      <!-- 视频完成后，删除下方 figure 占位区，并取消紧接着的 video 标签注释。 -->
-      <figure class="image is-16by9 has-background-light">
-        <div class="has-ratio is-flex is-flex-direction-column is-justify-content-center is-align-items-center has-text-centered">
-          <span class="icon is-large has-text-grey"><i class="fas fa-video fa-2x"></i></span>
-          <p class="is-size-5 has-text-weight-semibold">Cutting on a Liver Phantom</p>
-          <p class="has-text-grey">Demonstration video coming soon</p>
-        </div>
-      </figure>
-      <!--
-      <video poster="" id="tree" autoplay controls muted loop height="100%" preload="metadata">
-        <source src="static/videos/liver_cutting.mp4" type="video/mp4">
+      <video id="tree" controls muted autoplay loop playsinline preload="metadata"
+        aria-label="Runtime reconfiguration during cutting on a liver phantom"
+        style="display:block;width:100%;height:auto;background:#101821">
+        <source src="./static/videos/liver_cut_fusion.mp4" type="video/mp4">
+        <a href="./static/videos/liver_cut_fusion.mp4">Open the liver phantom cutting video</a>
       </video>
-      -->
       <h2 class="subtitle has-text-centered">
         During a single cut, MoMF adds operator input at 3 s and obstacle avoidance at 7.5 s.
         At 12 s, trajectory tracking takes priority over operator input. The same coordination law governs all four stages.
